@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b141a">
+<title>ستيكر بوت</title>
+<link rel="stylesheet" href="/css/index.css">
+</head>
+<body>
+<main class="wrap">
+
+  <header class="head">
+    <div class="logo" aria-hidden="true">🎧</div>
+    <div>
+      <h1>ستيكر بوت</h1>
+      <p class="sub">ابعت فيديو على واتساب، يرجّعلك ستيكر بصوت</p>
+    </div>
+  </header>
+
+  <section class="card" id="pairCard">
+    <h2>ربط رقمك</h2>
+    <label class="label" for="numberInput">رقم الواتساب بكود الدولة</label>
+    <div class="row">
+      <input id="numberInput" type="tel" inputmode="numeric" dir="ltr" spellcheck="false"
+             autocomplete="tel" placeholder="201234567890">
+      <button id="pairBtn" class="btn">هات كود الربط</button>
+    </div>
+
+    <div id="codeBox" hidden>
+      <label class="label" for="codeInput">الكود</label>
+      <div class="row">
+        <input id="codeInput" class="code" dir="ltr" readonly>
+        <button id="copyBtn" class="btn ghost">نسخ</button>
+      </div>
+      <p class="hint" id="codeNumber" hidden></p>
+      <ul class="steps">
+        <li><span class="num">1</span><span>افتح واتساب على الموبايل.</span></li>
+        <li><span class="num">2</span><span>الإعدادات ← الأجهزة المرتبطة ← ربط جهاز.</span></li>
+        <li><span class="num">3</span><span>اختار «الربط برقم الهاتف» واكتب الكود اللي فوق.</span></li>
+      </ul>
+      <p class="hint" id="waitHint">مستني واتساب يخلص الربط…</p>
+    </div>
+
+    <p class="error" id="pairError" hidden></p>
+  </section>
+
+  <section class="card" id="statusCard" hidden>
+    <h2>الحالة</h2>
+    <p class="state"><span class="dot" id="dot"></span><span id="stateText">…</span></p>
+    <p class="hint" id="stateHint"></p>
+
+    <div class="stats">
+      <div><b id="stickerCount">0</b><small>ستيكر اتبعت</small></div>
+      <div><b id="messageCount">0</b><small>رسالة وصلت</small></div>
+      <div><b id="maxSeconds">10</b><small>أقصى صوت (ثانية)</small></div>
+    </div>
+
+    <ul class="events" id="events"></ul>
+
+    <p class="hint" id="sessionNote"></p>
+    <button id="logoutBtn" class="btn danger ghost">فصل الجلسة</button>
+  </section>
+
+  <section class="card" id="usersCard" hidden>
+    <h2>الأرقام المسجلة <span class="count" id="usersTotal">0</span></h2>
+    <ul class="users" id="usersList"></ul>
+    <p class="hint">كل رقم بيكلم البوت بيتسجل لوحده. لو حظرت رقم، البوت بيسكت عليه خالص.</p>
+  </section>
+
+  <footer class="foot">
+    <a class="contact" href="https://wa.me/201274445091" target="_blank" rel="noopener noreferrer">
+      لينك التواصل مع المطور : John Latif
+    </a>
+  </footer>
+
+</main>
+<script src="/js/api.js"></script>
+<script src="/js/index.js"></script>
+</body>
+</html>

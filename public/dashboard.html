@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b141a">
+<title>لوحة التحكم</title>
+<link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body>
+<main class="wrap wide">
+
+  <header class="head">
+    <div class="logo" aria-hidden="true">🛠️</div>
+    <div>
+      <h1>لوحة التحكم</h1>
+      <p class="sub">كل الأرقام اللي ربطت البوت</p>
+    </div>
+  </header>
+
+  <section class="card">
+    <div class="bar">
+      <h2>الجلسات <span class="count" id="sessionCount">0</span></h2>
+      <div class="row">
+        <button id="refreshBtn" class="btn tiny ghost" type="button">تحديث</button>
+        <button id="adminLogout" class="btn tiny ghost" type="button">خروج</button>
+      </div>
+    </div>
+    <p class="hint" id="dashHint">بيتحدث لوحده كل ٥ ثواني. «حظر» بيوقف البوت عن الرقم ده، و«فصل» بيمسح الربط خالص.</p>
+    <ul class="sessions" id="sessionsList"></ul>
+  </section>
+
+  <footer class="foot">
+    <a class="contact" href="https://wa.me/201274445091" target="_blank" rel="noopener noreferrer">
+      لينك التواصل مع المطور : John Latif
+    </a>
+  </footer>
+
+</main>
+<script src="/js/api.js"></script>
+<script src="/js/dashboard.js"></script>
+</body>
+</html>
