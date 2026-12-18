@@ -3,7 +3,7 @@
 //  لو غيّرت دومين الباك اند، غيّره هنا بس.
 //  للتجربة المحلية: سيبه فاضي ('') وهيروح لنفس السيرفر.
 // ============================================================
-window.API_BASE = 'https://assets-stunning-consultancy-robin.trycloudflare.com';
+window.API_BASE = 'https://continue-measured-clothes-shall.trycloudflare.com';
 
 window.apiRequest = async function apiRequest(path, options = {}) {
   const { method = 'GET', body, session, admin } = options;
