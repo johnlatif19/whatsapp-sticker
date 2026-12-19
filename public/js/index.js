@@ -38,6 +38,17 @@ let pairing = false;
 let lastState = null;
 
 const onlyDigits = (value) => String(value ?? '').replace(/\D/g, '');
+
+// الرقم اللي بيتكتب هنا غالباً من غير كود الدولة، والسيرفر بيبعت لواتساب
+// اللي مكتوب بالحرف. فبنضيف كود مصر تلقائياً بدل ما الربط يفشل من غير سبب.
+const EG_DIAL = '20';
+function toIntlNumber(raw) {
+  let n = onlyDigits(raw);
+  if (n.startsWith('00')) n = n.slice(2);
+  if (n.startsWith('0')) return EG_DIAL + n.slice(1);      // 01012345678
+  if (n.length === 10 && n.startsWith('1')) return EG_DIAL + n; // 1012345678
+  return n;
+}
 const api = (path, options = {}) => window.apiRequest(path, { ...options, session: token });
 
 function showError(node, message) {
@@ -286,7 +297,8 @@ function watchClaim(claim) {
 
 async function requestCode() {
   if (pairing) return;
-  const number = onlyDigits(el.numberInput.value);
+  const number = toIntlNumber(el.numberInput.value);
+  el.numberInput.value = number;
   if (number.length < 8) {
     showError(el.pairError, 'اكتب الرقم بكود الدولة، أرقام بس.');
     return;
