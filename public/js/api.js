@@ -3,7 +3,7 @@
 //  لو غيّرت دومين الباك اند، غيّره هنا بس.
 //  للتجربة المحلية: سيبه فاضي ('') وهيروح لنفس السيرفر.
 // ============================================================
-window.API_BASE = 'https://chancellor-concert-liverpool-taxation.trycloudflare.com';
+window.API_BASE = 'https://robots-steering-crop-libs.trycloudflare.com';
 
 window.apiRequest = async function apiRequest(path, options = {}) {
   const { method = 'GET', body, session, admin } = options;
